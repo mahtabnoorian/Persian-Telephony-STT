@@ -1,151 +1,57 @@
-# سامانه هوشمند تبدیل گفتار به متن (STT) برای مکالمات تلفنی
+# Persian Telephony STT (Speech-to-Text)
 
-این پروژه بخش **تبدیل گفتار به متن (Speech-to-Text)** از یک سیستم دستیار
-هوشمند مرکز تماس است. این ماژول وظیفه دریافت صدای کاربر از طریق مرورگر،
-پردازش و پاک‌سازی صدا (حذف سکوت و نویز)، تبدیل آن به متن فارسی با استفاده
-از مدل Whisper، نرمال‌سازی اعداد (ITN) و در نهایت ارسال متن به سرور LLM
-را بر عهده دارد.
+A web-based STT module for a call center assistant. It records audio from the browser, removes silence/noise, transcribes Persian speech using OpenAI Whisper, normalizes numbers (ITN), and sends the text to the LLM server.
 
-## ✨ امکانات اصلی
+## ✨ Features
+- **Web UI:** Record audio directly from the browser.
+- **Audio Preprocessing:** Uses **Silero VAD** to remove silence and background noise.
+- **STT Engine:** Optimized **OpenAI Whisper** for Persian language.
+- **Text Normalization (ITN):** Converts spoken numbers (e.g., "صفر نهصد") to digits (e.g., "0912").
+- **Evaluation:** Calculates WER and CER metrics, generating HTML/JSON reports.
 
--   **رابط کاربری وب:** ضبط صدا مستقیماً از طریق مرورگر، بدون نیاز به نصب
-    نرم‌افزار اضافی.
--   **پیش‌پردازش صوت:** استفاده از الگوریتم **Silero VAD** برای حذف
-    هوشمندانه سکوت‌ها و کاهش نویزهای محیطی.
--   **تبدیل گفتار به متن:** استفاده از مدل **OpenAI Whisper** با تنظیمات
-    بهینه‌شده برای زبان فارسی.
--   **پاک‌سازی متن (ITN):** تبدیل خودکار اعداد کلمه‌ای (مثل «صفر نهصد و
-    دوازده») به فرمت رقمی (مثل `0912`) و اصلاح نیم‌فاصله‌ها.
--   **ارزیابی دقیق:** اسکریپت اختصاصی برای محاسبه معیارهای **WER** (نرخ
-    خطای کلمه) و **CER** (نرخ خطای کاراکتر) و تولید گزارش HTML و JSON.
+## 🛠️ Prerequisites
+- Python 3.9+
+- **FFmpeg** installed and added to system PATH.
 
-------------------------------------------------------------------------
+## ⚙️ Setup & Run
 
-## 🛠️ پیش‌نیازها
-
--   پایتون نسخه 3.9 یا بالاتر
--   نصب بودن **FFmpeg** روی سیستم (برای پردازش فایل‌های صوتی توسط
-    Whisper).
-
-در ویندوز می‌توانید FFmpeg را با دستور زیر نصب کنید:
-
-``` bash
-winget install ffmpeg
-```
-
-همچنین می‌توانید آن را از وب‌سایت رسمی FFmpeg دریافت و نصب کنید.
-
-------------------------------------------------------------------------
-
-## ⚙️ نصب و راه‌اندازی
-
-### ۱. نصب کتابخانه‌های مورد نیاز
-
-ترمینال را در مسیر پوشه پروژه باز کنید و دستور زیر را اجرا کنید:
-
-``` bash
-pip install flask requests numpy soundfile torch torchaudio openai-whisper librosa scipy silero-vad sounddevice
-```
-
-در صورت وجود فایل `requirements.txt` در پروژه، می‌توانید به‌جای دستور بالا
-از دستور زیر استفاده کنید:
-
-``` bash
+**1. Install dependencies:**
+```bash
 pip install -r requirements.txt
-```
+2. Start the bridge server (connects STT to LLM):
 
-### ۲. اجرای سرور دریافت‌کننده LLM (بخش هم‌تیمی)
-
-این سرور نقش پل ارتباطی بین خروجی STT و مدل زبانی (LLM) را دارد. در
-ترمینال اول دستور زیر را اجرا کنید:
-
-``` bash
+bash
 python stt_server.py
-```
+3. Start the Web UI:
 
-**توجه:** در فایل‌های `stt_server.py` و `web_ui.py` آدرس IP سرور LLM و
-سرور STT باید به‌درستی تنظیم شده باشد.
-
-### ۳. اجرای رابط کاربری وب (بخش STT)
-
-در ترمینال دوم، دستور زیر را اجرا کنید:
-
-``` bash
+bash
 python web_ui.py
-```
+4. Usage:
+Open http://127.0.0.1:5000 in your browser, click "Start Recording", speak, and stop. The transcribed text and LLM response will appear on the screen.
 
-در اولین اجرا، مدل Whisper و VAD دانلود می‌شوند؛ بنابراین ممکن است
-راه‌اندازی اولیه کمی زمان ببرد.
+📂 Project Structure
+web_ui.py: Flask web interface, audio recording, and Whisper processing.
 
-### ۴. استفاده از سیستم
+stt_server.py: FastAPI server bridging the STT text to the LLM.
 
-1.  مرورگر خود (Chrome یا Edge) را باز کنید و به آدرس زیر بروید:
-    `http://127.0.0.1:5000`
-2.  روی دکمه **«🎙️ شروع ضبط»** کلیک کنید، جمله خود را بیان کنید و سپس
-    دکمه توقف را بزنید.
-3.  سیستم به‌صورت خودکار صدا را به متن تبدیل می‌کند و پاسخ LLM را در
-    کادرهای مربوطه نمایش می‌دهد.
+run_pipeline.py: Evaluation script (calculates WER/CER, generates reports).
 
-------------------------------------------------------------------------
+record_calls.py: Tkinter GUI for recording 8kHz stereo datasets.
 
-## 📂 ساختار فایل‌ها
+📊 Evaluation
+To test model accuracy on your dataset (dataset_calls/):
 
-  -----------------------------------------------------------------------
-  نام فایل                            توضیحات
-  ----------------------------------- -----------------------------------
-  `web_ui.py`                         رابط کاربری وب (Flask)، دریافت صدا
-                                      و پردازش با Whisper
-
-  `stt_server.py`                     وب‌سرور واسط (FastAPI) برای دریافت
-                                      متن STT و ارسال آن به LLM
-
-  `run_pipeline.py`                   اسکریپت ارزیابی مدل، محاسبه WER/CER
-                                      و تولید گزارش
-
-  `record_calls.py`                   برنامه گرافیکی (Tkinter) برای ضبط
-                                      دیتاست دوکاناله 8kHz
-
-  `test_stt.py`                       اسکریپت تست ارتباط با سرور و ارسال
-                                      فایل‌های JSON
-
-  `extract_texts.py`                  اسکریپت استخراج متن‌های نرمال‌شده از
-                                      فایل نتایج JSON
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-## 📊 نحوه اجرای ارزیابی (Evaluation)
-
-برای سنجش دقت مدل روی دیتاست خود (موجود در پوشه `dataset_calls` و فایل
-`ground_truth.json`)، اسکریپت ارزیابی را اجرا کنید:
-
-``` bash
+bash
 python run_pipeline.py
-```
+This generates evaluation_report.html and evaluation_results.json.
 
-پس از اتمام اجرا، دو فایل زیر تولید می‌شوند:
+🔗 Network Configuration
+Before running, update the IP addresses in these files:
 
-1.  `evaluation_report.html` --- گزارش بصری و جدول مقایسه خطاها
-2.  `evaluation_results.json` --- خروجی ساختاریافته برای استفاده در
-    دیتابیس
+In web_ui.py: Set STT_SERVER_URL = "http://127.0.0.1:8001/listen"
 
-------------------------------------------------------------------------
+In stt_server.py: Set LLM_URL = "http://<YOUR_TEAMMATE_IP>:8002/process_text"
 
-## 📝 نکات مهم شبکه
+text
 
--   در فایل `web_ui.py`، متغیر `STT_SERVER_URL` باید به آدرس IP و پورت
-    سرور STT تنظیم شود؛ برای مثال:
-
-    ``` python
-    STT_SERVER_URL = "http://127.0.0.1:8001/listen"
-    ```
-
--   در فایل `stt_server.py`، متغیر `LLM_URL` باید به آدرس IP سیستم
-    هم‌تیمی مسئول LLM تنظیم شود؛ برای مثال:
-
-    ``` python
-    LLM_URL = "http://192.168.11.156:8002/process_text"
-    ```
-
-**نکته:** آدرس‌های بالا نمونه هستند. آن‌ها را متناسب با تنظیمات شبکه و
-آدرس واقعی سیستم‌های خود تغییر دهید.
+---
