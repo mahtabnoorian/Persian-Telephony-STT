@@ -1,57 +1,65 @@
-# Persian Telephony STT (Speech-to-Text)
+# Speech-to-Text (STT) for Call Center
 
-A web-based STT module for a call center assistant. It records audio from the browser, removes silence/noise, transcribes Persian speech using OpenAI Whisper, normalizes numbers (ITN), and sends the text to the LLM server.
+A Persian speech-to-text system designed for intelligent call center applications. It converts user voice recordings into text using OpenAI Whisper and sends the results to an LLM server.
 
-## ✨ Features
-- **Web UI:** Record audio directly from the browser.
-- **Audio Preprocessing:** Uses **Silero VAD** to remove silence and background noise.
-- **STT Engine:** Optimized **OpenAI Whisper** for Persian language.
-- **Text Normalization (ITN):** Converts spoken numbers (e.g., "صفر نهصد") to digits (e.g., "0912").
-- **Evaluation:** Calculates WER and CER metrics, generating HTML/JSON reports.
+## Features
 
-## 🛠️ Prerequisites
+- Browser-based audio recording
+- Voice Activity Detection (VAD) using Silero
+- Persian speech recognition with Whisper
+- Text normalization (ITN), including number conversion
+- Audio preprocessing and silence removal
+- Speech recognition evaluation using WER and CER
+- HTML and JSON evaluation reports
+
+## Requirements
+
 - Python 3.9+
-- **FFmpeg** installed and added to system PATH.
+- FFmpeg
 
-## ⚙️ Setup & Run
+## Installation
 
-**1. Install dependencies:**
+Install the required packages:
+
 ```bash
 pip install -r requirements.txt
-2. Start the bridge server (connects STT to LLM):
+```
 
-bash
+## Usage
+
+**1. Start the STT server:**
+
+```bash
 python stt_server.py
-3. Start the Web UI:
+```
 
-bash
+**2. Start the web interface:**
+
+```bash
 python web_ui.py
-4. Usage:
-Open http://127.0.0.1:5000 in your browser, click "Start Recording", speak, and stop. The transcribed text and LLM response will appear on the screen.
+```
 
-📂 Project Structure
-web_ui.py: Flask web interface, audio recording, and Whisper processing.
+**3. Open your browser:**
 
-stt_server.py: FastAPI server bridging the STT text to the LLM.
+```text
+http://127.0.0.1:5000
+```
 
-run_pipeline.py: Evaluation script (calculates WER/CER, generates reports).
+Record your voice and the system will convert it into Persian text and send it to the LLM server.
 
-record_calls.py: Tkinter GUI for recording 8kHz stereo datasets.
+## Evaluation
 
-📊 Evaluation
-To test model accuracy on your dataset (dataset_calls/):
+Run the evaluation pipeline:
 
-bash
+```bash
 python run_pipeline.py
-This generates evaluation_report.html and evaluation_results.json.
+```
 
-🔗 Network Configuration
-Before running, update the IP addresses in these files:
+The system generates:
 
-In web_ui.py: Set STT_SERVER_URL = "http://127.0.0.1:8001/listen"
+- `evaluation_report.html`
+- `evaluation_results.json`
 
-In stt_server.py: Set LLM_URL = "http://<YOUR_TEAMMATE_IP>:8002/process_text"
+## Technologies
 
-text
-
----
+Python · Flask · FastAPI · OpenAI Whisper · Silero VAD · PyTorch · Librosa
