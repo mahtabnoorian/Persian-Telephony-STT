@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>گزارش ارزیابی مدل STT تلفنی 8kHz</title>
+<style>
+    body { font-family: Tahoma, sans-serif; background: #f8f9fa; padding: 25px; line-height: 1.6; }
+    h1 { color: #2c3e50; text-align: center; margin-bottom: 5px; }
+    h2 { color: #2c3e50; margin-top: 30px; border-bottom: 2px solid #2c3e50; padding-bottom: 8px; }
+    .meta { text-align: center; color: #666; font-size: 13px; margin-bottom: 20px; }
+    .summary-card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 25px; }
+    .stats { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px; font-size: 16px; font-weight: bold; }
+    .stat-item { text-align: center; color: #2980b9; min-width: 130px; }
+    .stat-item small { display: block; color: #666; font-weight: normal; font-size: 12px; }
+    .note { color: #666; font-size: 12px; margin-top: 15px; background: #f7f9fb; padding: 10px; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid #eee; text-align: right; vertical-align: top; }
+    th { background: #2c3e50; color: #fff; }
+    tr:hover { background: #f1f7fe; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-weight: bold; }
+    .good { background: #d4edda; color: #155724; }
+    .medium { background: #fff3cd; color: #856404; }
+    .bad { background: #f8d7da; color: #721c24; }
+    .tag-num { background: #e1ecf4; color: #1f4e79; font-size: 10px; padding: 2px 6px; border-radius: 3px; }
+    small { color: #888; }
+    .norm-block { background: #f7f9fb; padding: 6px 10px; border-radius: 4px; margin: 4px 0; font-size: 13px; color: #333; }
+    bdi { font-family: monospace; background: #eef4fb; padding: 1px 3px; border-radius: 2px; }
+</style>
+</head>
+<body>
+    <h1>گزارش ارزیابی و استخراج متن (STT Pipeline)</h1>
+    <div class="meta">Whisper medium · device: cpu · تاریخ: 2026-11-30</div>
+
+    <div class="summary-card">
+        <h3 style="margin-top:0; color:#2c3e50;">خلاصه کلی</h3>
+        <div class="stats">
+            <div class="stat-item">15<small>فایل تست</small></div>
+            <div class="stat-item">64.1%<small>میانگین WER کل</small></div>
+            <div class="stat-item">60.9%<small>WER کارشناس</small></div>
+            <div class="stat-item">69.8%<small>WER مشتری</small></div>
+            <div class="stat-item">25.6%<small>میانگین CER کل</small></div>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <h3 style="margin-top:0; color:#2c3e50;">ارزیابی تفکیکی (عدد / غیرعدد)</h3>
+        <div class="stats">
+            <div class="stat-item">8<small>فایل شامل عدد</small></div>
+            <div class="stat-item">71.2%<small>WER فایل‌های عددی</small></div>
+            <div class="stat-item">7<small>فایل بدون عدد</small></div>
+            <div class="stat-item">56.1%<small>WER فایل‌های غیرعددی</small></div>
+            <div class="stat-item">12.5%<small>تطابق کامل دنباله‌ی اعداد</small></div>
+        </div>
+        <div class="note">
+            ⓘ <b>ITN فعال است</b>: اعداد کلمه‌ای در هر دو مرجع و پیش‌بینی به رقم تبدیل می‌شوند.
+            WER روی نسخه‌ی <b>ادغام‌شده‌ی ارقام</b> محاسبه می‌شود تا اختلاف گروه‌بندی
+            (مثل «0 912» در برابر «0912») به‌عنوان خطا شمرده نشود.
+            «تطابق کامل دنباله‌ی اعداد» = تمام رقم‌های استخراج‌شده دقیقاً برابر باشند.
+        </div>
+    </div>
+
+    <h2>جدول تفصیلی</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>فایل</th>
+                <th>کارشناس (مرجع / مدل)</th>
+                <th>مشتری (مرجع / مدل)</th>
+                <th>WER کل</th>
+                <th>CER کل</th>
+            </tr>
+        </thead>
+        <tbody>
+    
+            <tr>
+                <td><strong>call_01_8k.wav</strong></td>
+                <td>
+                <b>مرجع:</b> سلام روز بخیر، پشتیبانی همراه اول، چطور می‌تونم کمکتون کنم؟<br>
+                <b style="color:#2980b9;">مدل:</b> سلام روز بخی پشتیبانی همراه اول برد چطور نکنم کمکتون کنم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> سلام روز بخیر پشتیبانی همراه اول چطور میتونم کمکتون کنم</div>
+                <div class="norm-block"><b>مدل نرمال:</b> سلام روز بخی پشتیبانی همراه اول برد چطور نکنم کمکتون کنم</div>
+                <small>WER: 30.0% · CER: 16.4%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> سلام، اینترنت گوشیم از صبح قطع شده، بسته‌ام تموم نشده.<br>
+                <b style="color:#e67e22;">مدل:</b> سلام اینجاید گوشی مصطوب لط شده بسطم تقوم نشده<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> سلام اینترنت گوشیم از صبح قطع شده بستهام تموم نشده</div>
+                <div class="norm-block"><b>مدل نرمال:</b> سلام اینجاید گوشی مصطوب لط شده بسطم تقوم نشده</div>
+                <small>WER: 70.0% · CER: 32.0%</small>
+            </td>
+                <td><span class="badge bad">50.0%</span></td>
+                <td>23.6%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_02_8k.wav</strong> <span class="tag-num">عدد</span></td>
+                <td>
+                <b>مرجع:</b> شماره خطتون رو بفرمایید تا وضعیت خط رو بررسی کنم.<br>
+                <b style="color:#2980b9;">مدل:</b> شماره خطشنو به فرماین تا وضعیت خط رو برسی کنن<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> شماره خطتون رو بفرمایید تا وضعیت خط رو بررسی کنم</div>
+                <div class="norm-block"><b>مدل نرمال:</b> شماره خطشنو به فرماین تا وضعیت خط رو برسی کنن</div>
+                <small>WER: 50.0% · CER: 20.8%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> صفر نهصد و دوازده، دویست و سی و چهار، پنجاه و شش هفتاد و هشت.<br>
+                <b style="color:#e67e22;">مدل:</b> سرف <bdi style="unicode-bidi:isolate;">912-234-56-78</bdi><br>
+                <div class="norm-block"><b>مرجع نرمال:</b> <bdi style="unicode-bidi:isolate;">0 900</bdi> و <bdi style="unicode-bidi:isolate;">12 200</bdi> و <bdi style="unicode-bidi:isolate;">30</bdi> و <bdi style="unicode-bidi:isolate;">4 50</bdi> و <bdi style="unicode-bidi:isolate;">6 70</bdi> و <bdi style="unicode-bidi:isolate;">8</bdi></div>
+                <div class="norm-block"><b>مدل نرمال:</b> سرف <bdi style="unicode-bidi:isolate;">912 234 56 78</bdi></div>
+                <small>WER: 100.0% · CER: 69.7%</small>
+            </td>
+                <td><span class="badge bad">76.2%</span></td>
+                <td>40.2%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_03_8k.wav</strong></td>
+                <td>
+                <b>مرجع:</b> بله، سیستم نشون میده که در منطقه شما دکل در حال بروزرسانی هست.<br>
+                <b style="color:#2980b9;">مدل:</b> بلس سیستم نشون میده که در مطاقه شما زکن در حال بروضرسانی هم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> بله سیستم نشون میده که در منطقه شما دکل در حال بروزرسانی هست</div>
+                <div class="norm-block"><b>مدل نرمال:</b> بلس سیستم نشون میده که در مطاقه شما زکن در حال بروضرسانی هم</div>
+                <small>WER: 38.5% · CER: 13.3%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> تا کی این مشکل رفع میشه؟ من کار ضروری دارم.<br>
+                <b style="color:#e67e22;">مدل:</b> تا که این مشکل رفت می شه من کار ضروری دارم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> تا کی این مشکل رفع میشه من کار ضروری دارم</div>
+                <div class="norm-block"><b>مدل نرمال:</b> تا که این مشکل رفت می شه من کار ضروری دارم</div>
+                <small>WER: 40.0% · CER: 7.3%</small>
+            </td>
+                <td><span class="badge medium">39.1%</span></td>
+                <td>10.8%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_04_8k.wav</strong> <span class="tag-num">عدد</span></td>
+                <td>
+                <b>مرجع:</b> تا دو ساعت آینده به طور کامل مشکل برطرف خواهد شد.<br>
+                <b style="color:#2980b9;">مدل:</b> تدفط آگه اینده به تو رو کامر مشتریت برقرف خواهر شد<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> تا <bdi style="unicode-bidi:isolate;">2</bdi> ساعت آینده به طور کامل مشکل برطرف خواهد شد</div>
+                <div class="norm-block"><b>مدل نرمال:</b> تدفط آگه اینده به تو رو کامر مشتریت برقرف خواهر شد</div>
+                <small>WER: 90.9% · CER: 38.3%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> خیلی ممنون، پیامک فعال‌سازی مجدد برام میاد؟<br>
+                <b style="color:#e67e22;">مدل:</b> خیلی ممنون پهما که فاصدی مجدد برا میاد<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> خیلی ممنون پیامک فعالسازی مجدد برام میاد</div>
+                <div class="norm-block"><b>مدل نرمال:</b> خیلی ممنون پهما که فاصدی مجدد برا میاد</div>
+                <small>WER: 57.1% · CER: 25.0%</small>
+            </td>
+                <td><span class="badge bad">77.8%</span></td>
+                <td>31.8%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_05_8k.wav</strong></td>
+                <td>
+                <b>مرجع:</b> بله، به محض اتصال پیامک براتون ارسال میشه.<br>
+                <b style="color:#2980b9;">مدل:</b> بله به محسو اتسال پیامک برسون ارسال میشه<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> بله به محض اتصال پیامک براتون ارسال میشه</div>
+                <div class="norm-block"><b>مدل نرمال:</b> بله به محسو اتسال پیامک برسون ارسال میشه</div>
+                <small>WER: 37.5% · CER: 12.5%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> دستتون درد نکنه، خدانگهدار.<br>
+                <b style="color:#e67e22;">مدل:</b> درست سنجاد نکنه خدا نگه ها<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> دستتون درد نکنه خدانگهدار</div>
+                <div class="norm-block"><b>مدل نرمال:</b> درست سنجاد نکنه خدا نگه ها</div>
+                <small>WER: 125.0% · CER: 40.0%</small>
+            </td>
+                <td><span class="badge bad">66.7%</span></td>
+                <td>22.7%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_06_8k.wav</strong></td>
+                <td>
+                <b>مرجع:</b> سلام، مرکز تماس بانک سامان، بفرمایید.<br>
+                <b style="color:#2980b9;">مدل:</b> خلا مرکز تنقص بانکت بامان ده فرمایید<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> سلام مرکز تماس بانک سامان بفرمایید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> خلا مرکز تنقص بانکت بامان <bdi style="unicode-bidi:isolate;">10</bdi> فرمایید</div>
+                <small>WER: 100.0% · CER: 29.4%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> سلام، رمز پویای کارتم پیامک نمیشه، خرید اینترنتی دارم.<br>
+                <b style="color:#e67e22;">مدل:</b> سلام روز پیای کارتم پیامک نمیشه خیلی انتنزی دارم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> سلام رمز پویای کارتم پیامک نمیشه خرید اینترنتی دارم</div>
+                <div class="norm-block"><b>مدل نرمال:</b> سلام روز پیای کارتم پیامک نمیشه خیلی انتنزی دارم</div>
+                <small>WER: 44.4% · CER: 15.7%</small>
+            </td>
+                <td><span class="badge bad">66.7%</span></td>
+                <td>20.9%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_07_8k.wav</strong> <span class="tag-num">عدد</span></td>
+                <td>
+                <b>مرجع:</b> چهار رقم آخر کارت و نام و نام خانوادگی رو بفرمایید.<br>
+                <b style="color:#2980b9;">مدل:</b> چهار رقمه آخر کار تو نام نام خانوادگی رو به فرماین<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> <bdi style="unicode-bidi:isolate;">4</bdi> رقم آخر کارت و نام و نام خانوادگی رو بفرمایید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> <bdi style="unicode-bidi:isolate;">4</bdi> رقمه آخر کار تو نام نام خانوادگی رو به فرماین</div>
+                <small>WER: 54.5% · CER: 19.1%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> چهار رقم آخر پنجاه و چهار بیست و یک، مهدی نورین.<br>
+                <b style="color:#e67e22;">مدل:</b> شارعه ما خر <bdi style="unicode-bidi:isolate;">5421</bdi> مهدی نورین<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> <bdi style="unicode-bidi:isolate;">4</bdi> رقم آخر <bdi style="unicode-bidi:isolate;">50</bdi> و <bdi style="unicode-bidi:isolate;">4 20</bdi> و <bdi style="unicode-bidi:isolate;">1</bdi> مهدی نورین</div>
+                <div class="norm-block"><b>مدل نرمال:</b> شارعه ما خر <bdi style="unicode-bidi:isolate;">5421</bdi> مهدی نورین</div>
+                <small>WER: 80.0% · CER: 45.5%</small>
+            </td>
+                <td><span class="badge bad">61.9%</span></td>
+                <td>29.6%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_08_8k.wav</strong> <span class="tag-num">عدد</span></td>
+                <td>
+                <b>مرجع:</b> سرویس پیامک شما فعال هست، گوشی رو یک بار خاموش روشن کردید؟<br>
+                <b style="color:#2980b9;">مدل:</b> در دیت پیامک شما فعال هست، بوشی رو یه بار خاموش رشن کردید؟<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> سرویس پیامک شما فعال هست گوشی رو <bdi style="unicode-bidi:isolate;">1</bdi> بار خاموش روشن کردید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> در دیت پیامک شما فعال هست بوشی رو یه بار خاموش رشن کردید</div>
+                <small>WER: 41.7% · CER: 14.5%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> نه هنوز، الان امتحان می‌کنم.<br>
+                <b style="color:#e67e22;">مدل:</b> نه هنوز اینان امتوانی کنم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> <bdi style="unicode-bidi:isolate;">9</bdi> هنوز الان امتحان میکنم</div>
+                <div class="norm-block"><b>مدل نرمال:</b> <bdi style="unicode-bidi:isolate;">9</bdi> هنوز اینان امتوانی کنم</div>
+                <small>WER: 60.0% · CER: 25.0%</small>
+            </td>
+                <td><span class="badge medium">47.1%</span></td>
+                <td>17.5%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_09_8k.wav</strong></td>
+                <td>
+                <b>مرجع:</b> اگر باز هم دریافت نشد، از اپلیکیشن رمزساز استفاده بفرمایید.<br>
+                <b style="color:#2980b9;">مدل:</b> اگر باز کم دریاف نشد از افکیکشن رمس باز استخده به فرمایید<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> اگر باز هم دریافت نشد از اپلیکیشن رمزساز استفاده بفرمایید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> اگر باز کم دریاف نشد از افکیکشن رمس باز استخده به فرمایید</div>
+                <small>WER: 80.0% · CER: 21.1%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> باشه، حتماً از برنامه استفاده می‌کنم.<br>
+                <b style="color:#e67e22;">مدل:</b> باشه هتمن از برنامه استفاده می کنم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> باشه حتماً از برنامه استفاده میکنم</div>
+                <div class="norm-block"><b>مدل نرمال:</b> باشه هتمن از برنامه استفاده می کنم</div>
+                <small>WER: 50.0% · CER: 11.8%</small>
+            </td>
+                <td><span class="badge bad">68.8%</span></td>
+                <td>17.4%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_10_8k.wav</strong></td>
+                <td>
+                <b>مرجع:</b> خواهش می‌کنم، روز خوبی داشته باشید.<br>
+                <b style="color:#2980b9;">مدل:</b> خواهش می کنم، بروزه خوبی داشته باشیم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> خواهش میکنم روز خوبی داشته باشید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> خواهش می کنم بروزه خوبی داشته باشیم</div>
+                <small>WER: 66.7% · CER: 12.5%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> ممنون از راهنماییتون، خداحافظ.<br>
+                <b style="color:#e67e22;">مدل:</b> ممنون از آهنمایتون خداهه<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> ممنون از راهنماییتون خداحافظ</div>
+                <div class="norm-block"><b>مدل نرمال:</b> ممنون از آهنمایتون خداهه</div>
+                <small>WER: 50.0% · CER: 25.0%</small>
+            </td>
+                <td><span class="badge bad">60.0%</span></td>
+                <td>18.0%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_11_8k.wav</strong></td>
+                <td>
+                <b>مرجع:</b> سلام و درود، شرکت بیمه ایران، در خدمتم.<br>
+                <b style="color:#2980b9;">مدل:</b> سلام و درود شرکت بیمه ایران در خدمت هم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> سلام و درود شرکت بیمه ایران در خدمتم</div>
+                <div class="norm-block"><b>مدل نرمال:</b> سلام و درود شرکت بیمه ایران در خدمت هم</div>
+                <small>WER: 25.0% · CER: 5.6%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> سلام، برای تمدید بیمه شخص ثالث خودرو تماس گرفتم.<br>
+                <b style="color:#e67e22;">مدل:</b> سلام برای تمدید بیمه شفت سالده از خودتو تماسی گرفتم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> سلام برای تمدید بیمه شخص ثالث خودرو تماس گرفتم</div>
+                <div class="norm-block"><b>مدل نرمال:</b> سلام برای تمدید بیمه شفت سالده از خودتو تماسی گرفتم</div>
+                <small>WER: 55.6% · CER: 21.7%</small>
+            </td>
+                <td><span class="badge medium">41.2%</span></td>
+                <td>14.5%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_12_8k.wav</strong> <span class="tag-num">عدد</span></td>
+                <td>
+                <b>مرجع:</b> شماره پلاک یا کد ملی بیمه‌گذار رو لطف می‌کنید؟<br>
+                <b style="color:#2980b9;">مدل:</b> شمار پلاه یا کود ملی بیمه گزار رو لطو می کنید؟<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> شماره پلاک یا کد ملی بیمهگذار رو لطف میکنید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> شمار پلاه یا کود ملی بیمه گزار رو لطو می کنید</div>
+                <small>WER: 88.9% · CER: 16.3%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> کد ملی صفر صفر یک، دویست و چهل و پنج، نهصد و هشتاد.<br>
+                <b style="color:#e67e22;">مدل:</b> کود ملی سف سف لیک دیریس رو چیلو پنچ نوحسدو هشتاد<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> کد ملی <bdi style="unicode-bidi:isolate;">0 0 1 200</bdi> و <bdi style="unicode-bidi:isolate;">40</bdi> و <bdi style="unicode-bidi:isolate;">5 900</bdi> و <bdi style="unicode-bidi:isolate;">80</bdi></div>
+                <div class="norm-block"><b>مدل نرمال:</b> کود ملی سف سف لیک دیریس رو چیلو پنچ نوحسدو <bdi style="unicode-bidi:isolate;">80</bdi></div>
+                <small>WER: 100.0% · CER: 96.7%</small>
+            </td>
+                <td><span class="badge bad">94.4%</span></td>
+                <td>48.6%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_13_8k.wav</strong> <span class="tag-num">عدد</span></td>
+                <td>
+                <b>مرجع:</b> تخفیف عدم خسارت شما حداکثر هست، مبلغ کل شش میلیون تومان میشه.<br>
+                <b style="color:#2980b9;">مدل:</b> تخطیف ادم خطاره شما حدق سره مبلق کل <bdi style="unicode-bidi:isolate;">6</bdi> ملون تومان میشه<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> تخفیف عدم خسارت شما حداکثر هست مبلغ کل <bdi style="unicode-bidi:isolate;">6 1000000</bdi> تومان میشه</div>
+                <div class="norm-block"><b>مدل نرمال:</b> تخطیف ادم خطاره شما حدق سره مبلق کل <bdi style="unicode-bidi:isolate;">6</bdi> ملون تومان میشه</div>
+                <small>WER: 72.7% · CER: 31.0%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> امکان پرداخت قسطی هم وجود داره؟<br>
+                <b style="color:#e67e22;">مدل:</b> امکانه پرداخ ترسیم بوجود داره<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> امکان پرداخت قسطی هم وجود داره</div>
+                <div class="norm-block"><b>مدل نرمال:</b> امکانه پرداخ ترسیم بوجود داره</div>
+                <small>WER: 83.3% · CER: 26.7%</small>
+            </td>
+                <td><span class="badge bad">76.5%</span></td>
+                <td>29.2%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_14_8k.wav</strong> <span class="tag-num">عدد</span></td>
+                <td>
+                <b>مرجع:</b> بله، در چهار قسط بدون کارمزد می‌تونید تسویه کنید.<br>
+                <b style="color:#2980b9;">مدل:</b> بلی در چارقه بدون کارموز میتونی تقصیع کنید<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> بله در <bdi style="unicode-bidi:isolate;">4</bdi> قسط بدون کارمزد میتونید تسویه کنید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> بلی در چارقه بدون کارموز میتونی تقصیع کنید</div>
+                <small>WER: 66.7% · CER: 27.9%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> عالیه، لینک پرداخت رو برام پیامک کنید.<br>
+                <b style="color:#e67e22;">مدل:</b> حالیه اینکه پرداخ رو برا هم پیامک کنید<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> عالیه لینک پرداخت رو برام پیامک کنید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> حالیه اینکه پرداخ رو برا هم پیامک کنید</div>
+                <small>WER: 71.4% · CER: 16.7%</small>
+            </td>
+                <td><span class="badge bad">68.8%</span></td>
+                <td>22.5%</td>
+            </tr>
+        
+            <tr>
+                <td><strong>call_15_8k.wav</strong> <span class="tag-num">عدد</span></td>
+                <td>
+                <b>مرجع:</b> لینک تا چند لحظه دیگه ارسال میشه، امر دیگه‌ای نیست؟<br>
+                <b style="color:#2980b9;">مدل:</b> لینک تا چم وقت دیگه براتون ارسان میشه امره دیگه اینید؟<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> لینک تا چند لحظه دیگه ارسال میشه امر دیگهای نیست</div>
+                <div class="norm-block"><b>مدل نرمال:</b> لینک تا چم وقت دیگه براتون ارسان میشه امره دیگه اینید</div>
+                <small>WER: 70.0% · CER: 39.6%</small>
+            </td>
+                <td>
+                <b>مرجع:</b> نه خیلی متشکرم، خسته نباشید.<br>
+                <b style="color:#e67e22;">مدل:</b> نه خیلی متشکرم پس خیلی نباشم<br>
+                <div class="norm-block"><b>مرجع نرمال:</b> <bdi style="unicode-bidi:isolate;">9</bdi> خیلی متشکرم خسته نباشید</div>
+                <div class="norm-block"><b>مدل نرمال:</b> <bdi style="unicode-bidi:isolate;">9</bdi> خیلی متشکرم پس خیلی نباشم</div>
+                <small>WER: 60.0% · CER: 32.0%</small>
+            </td>
+                <td><span class="badge bad">66.7%</span></td>
+                <td>36.5%</td>
+            </tr>
+        
+        </tbody>
+    </table>
+</body>
+</html>
+    

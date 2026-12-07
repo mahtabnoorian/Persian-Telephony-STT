@@ -1,0 +1,14 @@
+
+models/
+dataset_calls/
+__pycache__/
+*.pt
+*.bin
+*.wav
+*.mp3
+
+
+.env
+venv/
+env/
+.vscode/
